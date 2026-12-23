@@ -57,3 +57,10 @@ php artisan migrate
 
 # Start server
 php artisan serve
+
+```
+
+
+👨‍💻 Authors
+Kauã S. Rodrigues
+Kauan V. Bonome Da Silva
