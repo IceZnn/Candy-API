@@ -1,90 +1,59 @@
-# CANDY API
+# 🍬 Candy API - Laravel E-commerce Backend
 
-# 📌 SOBRE
-Site web desenvolvido em Laravel com o objetivo de criar uma API para uma autenticação de usuários e gerenciamento de dados.
+A robust RESTful API developed in **Laravel** for user authentication and comprehensive data management. This project serves as a full-stack MVP featuring secure token-based auth, inventory control, and automated reporting.
 
-## 🎯 Objetivo (MVP)
+## 🎯 Project Goals (MVP)
 
-* Realizar cadastro de usuários
-* Autenticar usuário (login)
-* Armazenar token localmente
-* Consumir dados da API 
+*   **Secure Authentication:** User registration, login, and local token storage.
+*   **Data Management:** Full CRUD operations for product data via a RESTful API.
+*   **Automated Reporting:** Generation of PDF invoices/receipts using DomPDF.
+*   **Integration:** Seamless consumption of API endpoints (GET, POST, PUT, DELETE).
 
-## 🚀 Tecnologias utilizadas
+## 🚀 Tech Stack
 
-* Html
-* Css
-* JS
-* PHP
-* API REST
-* DomPDF
+*   **Backend:** PHP, Laravel Framework
+*   **Frontend:** HTML5, CSS3, JavaScript (Vanilla)
+*   **Database:** MySQL
+*   **Tools:** DomPDF, Mailtrap (for email testing), Postman (API Documentation)
 
-## 📲 Funcionalidades
+## ⚙️ Key Features & Endpoints
 
-* Tela de Login
-* Tela de Cadastro
-* Validação de usuário
-* Consumo de API (GET, POST, PUT, DELETE)
-* Token
-* PDF 
+### 🔐 Authentication & Security
+*   **User Registration:** `POST /api/Cadastro_usuario`
+*   **Login & Token Generation:** `POST /api/Login`
+*   **Email Verification:** `GET /api/testa-email/{id}` (Integrated with Mailtrap for 2FA simulation)
 
-## ⚙️ Como executar o projeto
+### 🍭 Product Management (CRUD)
+*   **View Single Item:** `GET /api/exibe_doce/{id}?token={token}`
+*   **Create Item:** `POST /api/salva_doce?token={token}`
+*   **Update Item:** `PUT /api/atualiza_doce/{id}?token={token}`
+*   **Delete Item:** `DELETE /api/deleta_doce/{id}?token={token}`
+*   **Catalog View:** `GET /api/todos_doces`
+
+### 📄 Documentation & Project Management
+*   📬 **API Docs (Postman):** [View Documentation](https://documenter.getpostman.com/view/51855037/2sBXirkURM)
+*   📘 **Full Project Report:** [View PDF](https://drive.google.com/file/d/1xUXRyPjd9lmlEVtiH8T_wRGjt-9rtQy4/view)
+*   🚩 **Test Cases (Trello):** [View Board](https://trello.com/invite/b/68d3c7e37f0c4de478c6c8cf/ATTI04b52685a1f2e0512619eb551dd9d5c5C93E995B/caso-de-teste)
+*   📊 **Project Management (Jira):** [View Board](https://dstatuibenso.atlassian.net/jira/software/projects/PC/boards/2?atlOrigin=eyJpIjoiM2Y3ZDM4NGYwZWExNDdmY2I5Nzg3NmYxYjJmYjVjZmYiLCJwIjoiaiJ9)
+
+## 🏃‍♂️ How to Run
 
 ```bash
-# Clonar repositório
+# Clone repository
 git clone https://github.com/IceZnn/Candy-API.git
 
-# Acessar pasta
+# Access folder
 cd Candy-API
 
-# Instalar dependências
+# Install dependencies
 composer install
 
-# Iniciar projeto
+# Configure environment (create .env and set DB credentials)
+cp .env.example .env
+php artisan key:generate
+
+# Run migrations
+php artisan migrate
+
+# Start server
 php artisan serve
-```
-
-## 🔌 Integração com API
-
-A aplicação consome uma API REST desenvolvida em Laravel.
-
-👉 Endpoints utilizados:
-
-* [POST /Cadastro Usuario][http://127.0.0.1:8000/api/Cadastro_usuario]
-* [POST /Salva Doce][http://127.0.0.1:8000/api/Login]
-* [GET /Exibir Doce ][http://127.0.0.1:8000/api/exibe_doce/11?token={token}]
-* [POST /Salva Doce][http://127.0.0.1:8000/api/salva_doce?token={token}]
-* [PUT /Atualiza Doce][http://127.0.0.1:8000/api/atualiza_doce/11?token={token}]
-* [DELETE /Deleta Doce][http://127.0.0.1:8000/api/deleta_doce/11?token={token}]
-* [GET /Todos Doces][http://127.0.0.1:8000/api/todos_doces]
-* [GET /Enviar Email][http://localhost:8000/api/testa-email/2]
-
-📬 Documentação completa da API:
-👉 [https://documenter.getpostman.com/view/51855037/2sBXirkURM]
-
-## 📂 Estrutura do projeto
-
-```
-Candy-API/
- ├── app/
- ├── bootstrap/
- ├── config/
- ├── database/
- ├── public/
- ├── resources/
- ├── routes/
- ├── storage/
- ├── tests/
-```
-
-## 📄 Documentação completa
-
-* 📘 Documentação: [https://drive.google.com/file/d/1xUXRyPjd9lmlEVtiH8T_wRGjt-9rtQy4/view]
-* 📬 API (Postman): [https://documenter.getpostman.com/view/51855037/2sBXirkURM#58ece7f7-8a49-4a1d-82e1-0fe4dd0ce468]
-* 📊 Jira: [https://dstatuibenso.atlassian.net/jira/software/projects/PC/boards/2?atlOrigin=eyJpIjoiM2Y3ZDM4NGYwZWExNDdmY2I5Nzg3NmYxYjJmYjVjZmYiLCJwIjoiaiJ9]
-* 🚩 Caso De Teste: [https://trello.com/invite/b/68d3c7e37f0c4de478c6c8cf/ATTI04b52685a1f2e0512619eb551dd9d5c5C93E995B/caso-de-teste]
-
-## 👨‍💻 Autores
-
-Kauã S. Rodrigues E Kauan V. Bonome Da Silva
-
